@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Little Heart Button</title>
+<meta name="claude:search" content="A romantic Valentine-themed one-page website. Click a big heart button about 15 times and it reveals a sweet apology and love message with falling hearts. Pink and red, playful, like a digital love note.">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Pacifico&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffd3de;--ink:#4a0d24;--red:#e0194f;--rose:#ff6b8b;--card:#fff2f5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#3a0b1f;--ink:#ffe3ea;--card:#5a1431}}
+:root[data-theme="dark"]{--bg:#3a0b1f;--ink:#ffe3ea;--card:#5a1431}
+*{box-sizing:border-box}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;font-weight:600;font-size:18px;line-height:1.5;overflow-x:hidden}
+h1,#go{font-family:"Bagel Fat One","Arial Black",Impact,sans-serif;font-weight:400}
+main{max-width:640px;margin:0 auto;padding:30px 20px 60px;text-align:center}
+h1{font-size:clamp(38px,10vw,72px);line-height:1;margin:10px 0 10px;color:var(--red)}
+.sub{margin:0 auto 20px;max-width:28em}
+.stage{height:290px;display:flex;align-items:center;justify-content:center}
+#btn{font-family:"Bagel Fat One","Arial Black",sans-serif;font-size:26px;color:#fff;background:var(--red);border:5px solid var(--ink);border-radius:50%;width:200px;height:200px;cursor:pointer;box-shadow:0 12px 0 var(--ink);transition:transform .08s,box-shadow .08s;touch-action:manipulation}
+#btn:active{transform:translateY(10px);box-shadow:0 2px 0 var(--ink)}
+#btn:focus-visible{outline:4px solid var(--rose);outline-offset:5px}
+#msg{min-height:3.2em;font-size:20px;font-weight:800;margin:6px 0 4px}
+#count{font-size:15px;opacity:.8}
+#final{display:none;background:var(--card);border:4px solid var(--ink);border-radius:30px;padding:34px 22px;box-shadow:8px 8px 0 var(--red);margin-top:10px}
+#final.show{display:block;animation:pop .6s}
+#final h2{font-family:"Pacifico",cursive;font-weight:400;font-size:clamp(28px,7vw,42px);line-height:1.4;margin:0 0 14px;color:var(--red)}
+#final p{font-size:21px;font-weight:800;margin:0}
+.beat{display:inline-block;font-size:56px;animation:beat 1.2s infinite}
+@keyframes beat{20%{transform:scale(1.25)}40%{transform:scale(1)}60%{transform:scale(1.15)}}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.fx{position:fixed;top:-60px;font-size:34px;pointer-events:none;z-index:9;animation:fall 2.8s linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:rotate(-4deg) scale(1.05)}75%{transform:rotate(4deg) scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.fx{display:none}.shake,.beat,#final.show{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Click the Heart</h1>
+  <p class="sub" id="sub">Click it around 15 times. Trust me.</p>
+  <div class="stage" id="stage"><button id="btn" type="button">❤ CLICK</button></div>
+  <div id="msg" aria-live="polite">Go on, tap it.</div>
+  <div id="count">Clicks: 0 / 15</div>
+  <section id="final" aria-live="polite">
+    <div class="beat">❤️</div>
+    <h2>Sorry my dear pondatti</h2>
+    <p>I love you so much thangam,<br>en chellam, en bujji, en kutty.<br>Umma 😘 &lt;3</p>
+  </section>
+</main>
+<script>
+var btn=document.getElementById('btn'),msg=document.getElementById('msg'),count=document.getElementById('count'),n=0;
+var lines={1:"❤️ Good. Keep going.",2:"🧡 That’s two. Nice tap.",3:"💛 Something sweet is coming.",4:"💚 Don’t stop now.",5:"💙 Five already. You’re doing great.",6:"💜 Keep those fingers moving.",7:"🤎 Lucky number seven.",8:"🖤 Halfway there.",9:"🤍 Just a little more.",10:"💖 Ten! Double digits.",11:"💗 Almost. Your finger is a hero.",12:"💓 Can you feel it? Something’s close.",13:"💞 Only two more to go.",14:"💕 One more click…"};
+var labels=["❤ CLICK","AGAIN 💕","MORE 💖","YES 💘","KEEP GOING 🌹"];
+var emo=["❤️","💖","💕","🌹","💘","😘"];
+function rain(k){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  for(var i=0;i<k;i++){var s=document.createElement('span');s.className='fx';s.textContent=emo[Math.floor(Math.random()*emo.length)];
+  s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(s);
+  setTimeout(function(x){x.remove()},3800,s);}}
+btn.addEventListener('click',function(){
+  n++;count.textContent='Clicks: '+n+' / 15';
+  btn.textContent=labels[n%labels.length];
+  btn.classList.remove('shake');void btn.offsetWidth;btn.classList.add('shake');
+  if(lines[n])msg.textContent=lines[n];
+  if(n%5===0&&n<15)rain(8);
+  if(n===15){document.getElementById('stage').style.display='none';
+    document.getElementById('sub').style.display='none';msg.style.display='none';count.style.display='none';
+    document.getElementById('final').classList.add('show');rain(50);setTimeout(function(){rain(30)},2500);}
+});
+</script>
+</body>
+</html>
